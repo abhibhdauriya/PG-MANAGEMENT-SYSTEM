@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Admin | PG SaaS Master Control</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+  <!-- Top Master Header -->
+  <header class="bg-slate-900 border-b border-slate-800 px-4 py-4 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-amber-500 text-slate-950 p-2.5 rounded-xl font-bold">
+          <i class="fa-solid fa-crown text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-white">PG-SaaS Master Admin</h1>
+          <p class="text-xs text-slate-400">Founder Control • Manual PG, Owner, Room & Subscription Manager</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <a href="pg-owner.html" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-xs px-3 py-2 rounded-lg border border-slate-700">
+          <i class="fa-solid fa-building-user mr-1 text-indigo-400"></i> Owner Panel
+        </a>
+        <a href="user-checkin.html" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-xs px-3 py-2 rounded-lg border border-slate-700">
+          <i class="fa-solid fa-qrcode mr-1 text-emerald-400"></i> User Form
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-4 space-y-6">
+
+    <!-- Master Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+        <p class="text-xs text-slate-400">Total Registered PGs</p>
+        <h3 id="saTotalPgs" class="text-2xl font-bold text-white mt-1">0</h3>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+        <p class="text-xs text-slate-400">Total Rooms Managed</p>
+        <h3 id="saTotalRooms" class="text-2xl font-bold text-indigo-400 mt-1">0</h3>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+        <p class="text-xs text-slate-400">Total Tenants Across PGs</p>
+        <h3 id="saTotalTenants" class="text-2xl font-bold text-emerald-400 mt-1">0</h3>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+        <p class="text-xs text-slate-400">Your SaaS Subscription Revenue</p>
+        <h3 id="saTotalRevenue" class="text-2xl font-bold text-amber-400 mt-1">₹0</h3>
+      </div>
+    </div>
+
+    <!-- 3 Manual Creation Forms (PG + Owner | Room | Manual Payment) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+      <!-- Form 1: Manual Add PG & Owner -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <h2 class="font-bold text-base text-amber-400 mb-3"><i class="fa-solid fa-plus-circle mr-1"></i> 1. Add New PG & Owner</h2>
+        <form id="saAddPgForm" class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">PG / Hostel Name *</label>
+            <input type="text" id="saPgName" placeholder="e.g. Sharma Boys PG" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Owner Name *</label>
+              <input type="text" id="saOwnerName" placeholder="Mr. Sharma" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Owner WhatsApp *</label>
+              <input type="tel" id="saOwnerPhone" placeholder="9876543210" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Owner UPI ID (Rent ke liye) *</label>
+              <input type="text" id="saOwnerUpi" placeholder="sharmapg@okaxis" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">City / Area *</label>
+              <input type="text" id="saPgCity" placeholder="Bhiwadi, Sector 4" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Subscription Plan</label>
+            <select id="saPgPlan" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white">
+              <option value="Basic (₹599/mo)">Basic (₹599/mo)</option>
+              <option value="Pro (₹1199/mo)">Pro (₹1199/mo)</option>
+              <option value="Pilot Free">Pilot / Free Trial</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-2.5 rounded-xl transition">
+            Create PG & Owner Account
+          </button>
+        </form>
+      </div>
+
+      <!-- Form 2: Manual Add Room to Any PG -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <h2 class="font-bold text-base text-indigo-400 mb-3"><i class="fa-solid fa-door-open mr-1"></i> 2. Manual Room Add Karein</h2>
+        <form id="saAddRoomForm" class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Select PG *</label>
+            <select id="saRoomPgSelect" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Room Number *</label>
+              <input type="text" id="saRoomNo" placeholder="e.g. 301" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Floor</label>
+              <input type="text" id="saRoomFloor" placeholder="Second Floor" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Total Beds *</label>
+              <input type="number" id="saRoomBeds" value="2" min="1" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Rent Per Bed (₹) *</label>
+              <input type="number" id="saRoomRent" placeholder="5500" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl transition mt-4">
+            Add Room to Selected PG
+          </button>
+        </form>
+      </div>
+
+      <!-- Form 3: Manual Payment / Subscription Entry -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <h2 class="font-bold text-base text-emerald-400 mb-3"><i class="fa-solid fa-indian-rupee-sign mr-1"></i> 3. Add Manual Payment</h2>
+        <form id="saAddPaymentForm" class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Payment Type *</label>
+            <select id="saPayType" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white">
+              <option value="SaaS Subscription">PG Owner Subscription (Aapki Kamai)</option>
+              <option value="Tenant Rent Paid">Mark Tenant Rent as Paid</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Select PG *</label>
+            <select id="saPayPgSelect" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Amount (₹) *</label>
+              <input type="number" id="saPayAmount" placeholder="1199" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Mode</label>
+              <select id="saPayMode" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                <option value="UPI">UPI / GPay</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Note / Tenant Name</label>
+            <input type="text" id="saPayNote" placeholder="e.g. Dec Month Subscription" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl transition">
+            Record Payment
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- All Registered PGs Table & QR Generator -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 overflow-x-auto">
+      <h2 class="font-bold text-base text-white mb-4">Registered PGs & Master Control</h2>
+      <table class="w-full text-left text-xs border-collapse">
+        <thead>
+          <tr class="border-b border-slate-800 text-slate-400">
+            <th class="py-3 px-2">PG Name & City</th>
+            <th class="py-3 px-2">Owner & UPI</th>
+            <th class="py-3 px-2">Rooms / Tenants</th>
+            <th class="py-3 px-2">Plan</th>
+            <th class="py-3 px-2">Status</th>
+            <th class="py-3 px-2 text-right">Actions & QR</th>
+          </tr>
+        </thead>
+        <tbody id="saPgTableBody" class="divide-y divide-slate-800"></tbody>
+      </table>
+    </div>
+
+    <!-- Payment Ledger -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+      <h2 class="font-bold text-base text-white mb-3">Recent Manual Payments Ledger</h2>
+      <div id="saPaymentsList" class="space-y-2 text-xs"></div>
+    </div>
+
+  </main>
+
+  <!-- QR Modal -->
+  <div id="qrModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 rounded-2xl max-w-sm w-full p-6 text-center space-y-4">
+      <h3 id="qrPgTitle" class="font-bold text-lg">PG Check-In QR</h3>
+      <p class="text-xs text-slate-500">Is QR ko print karke PG ke gate ya rooms mein lagayein</p>
+      <img id="qrImage" class="mx-auto w-48 h-48 border p-2 rounded-xl" />
+      <p id="qrLinkText" class="text-[10px] text-slate-400 break-all bg-slate-100 p-2 rounded"></p>
+      <div class="flex gap-2">
+        <button onclick="window.print()" class="flex-1 bg-indigo-600 text-white py-2 rounded-xl text-xs font-bold">Print QR Poster</button>
+        <button onclick="document.getElementById('qrModal').classList.add('hidden')" class="flex-1 bg-slate-200 text-slate-800 py-2 rounded-xl text-xs font-bold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getDB() {
+      let data = JSON.parse(localStorage.getItem('pg_saas_data') || '{"pgs":[],"rooms":[],"tenants":[],"saPayments":[]}');
+      if (!data.saPayments) data.saPayments = [];
+      return data;
+    }
+    function saveDB(data) {
+      localStorage.setItem('pg_saas_data', JSON.stringify(data));
+      renderSuperAdmin();
+    }
+
+    // 1. Add PG & Owner
+    document.getElementById('saAddPgForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const db = getDB();
+      db.pgs.push({
+        id: 'pg-' + Date.now(),
+        name: document.getElementById('saPgName').value,
+        ownerName: document.getElementById('saOwnerName').value,
+        ownerPhone: document.getElementById('saOwnerPhone').value,
+        upiId: document.getElementById('saOwnerUpi').value,
+        city: document.getElementById('saPgCity').value,
+        plan: document.getElementById('saPgPlan').value,
+        status: 'Active'
+      });
+      saveDB(db);
+      this.reset();
+      alert('Naya PG aur Owner successfully add ho gaya!');
+    });
+
+    // 2. Add Room
+    document.getElementById('saAddRoomForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const db = getDB();
+      db.rooms.push({
+        id: 'r-' + Date.now(),
+        pgId: document.getElementById('saRoomPgSelect').value,
+        roomNo: document.getElementById('saRoomNo').value,
+        floor: document.getElementById('saRoomFloor').value || 'Ground',
+        totalBeds: parseInt(document.getElementById('saRoomBeds').value),
+        rentPerBed: parseInt(document.getElementById('saRoomRent').value)
+      });
+      saveDB(db);
+      this.reset();
+      alert('Room successfully add ho gaya!');
+    });
+
+    // 3. Add Manual Payment
+    document.getElementById('saAddPaymentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const db = getDB();
+      const pgId = document.getElementById('saPayPgSelect').value;
+      const pg = db.pgs.find(p => p.id === pgId);
+      const amount = parseInt(document.getElementById('saPayAmount').value);
+      const type = document.getElementById('saPayType').value;
+
+      db.saPayments.unshift({
+        id: 'pay-' + Date.now(),
+        pgName: pg ? pg.name : 'Unknown',
+        type: type,
+        amount: amount,
+        mode: document.getElementById('saPayMode').value,
+        note: document.getElementById('saPayNote').value || '-',
+        date: new Date().toLocaleDateString('en-IN')
+      });
+      saveDB(db);
+      this.reset();
+      alert('Payment record save ho gaya!');
+    });
+
+    // Toggle PG Active/Paused Status
+    function togglePgStatus(pgId) {
+      const db = getDB();
+      const pg = db.pgs.find(p => p.id === pgId);
+      if (pg) {
+        pg.status = pg.status === 'Active' ? 'Paused' : 'Active';
+        saveDB(db);
+      }
+    }
+
+    // Generate QR Code for PG
+    function showPgQr(pgId, pgName) {
+      const baseUrl = window.location.href.replace('super-admin.html', 'user-checkin.html');
+      const fullUrl = `${baseUrl}?pg=${pgId}`;
+      document.getElementById('qrPgTitle').textContent = pgName;
+      document.getElementById('qrLinkText').textContent = fullUrl;
+      document.getElementById('qrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(fullUrl)}`;
+      document.getElementById('qrModal').classList.remove('hidden');
+    }
+
+    function renderSuperAdmin() {
+      const db = getDB();
+
+      // Update Stats
+      document.getElementById('saTotalPgs').textContent = db.pgs.length;
+      document.getElementById('saTotalRooms').textContent = db.rooms.length;
+      document.getElementById('saTotalTenants').textContent = db.tenants.length;
+      const rev = db.saPayments.filter(p => p.type === 'SaaS Subscription').reduce((sum, item) => sum + item.amount, 0);
+      document.getElementById('saTotalRevenue').textContent = '₹' + rev.toLocaleString('en-IN');
+
+      // Update PG Dropdowns
+      const roomPgSel = document.getElementById('saRoomPgSelect');
+      const payPgSel = document.getElementById('saPayPgSelect');
+      roomPgSel.innerHTML = '';
+      payPgSel.innerHTML = '';
+
+      db.pgs.forEach(pg => {
+        const opt1 = new Option(`${pg.name} (${pg.city})`, pg.id);
+        const opt2 = new Option(`${pg.name} (${pg.ownerName})`, pg.id);
+        roomPgSel.add(opt1);
+        payPgSel.add(opt2);
+      });
+
+      // Render PG Table
+      const tbody = document.getElementById('saPgTableBody');
+      tbody.innerHTML = '';
+      db.pgs.forEach(pg => {
+        const rCount = db.rooms.filter(r => r.pgId === pg.id).length;
+        const tCount = db.tenants.filter(t => t.pgId === pg.id).length;
+        const isActive = pg.status === 'Active';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-3 px-2">
+            <div class="font-bold text-white text-sm">${pg.name}</div>
+            <div class="text-slate-400">${pg.city}</div>
+          </td>
+          <td class="py-3 px-2">
+            <div class="text-slate-200">${pg.ownerName} (${pg.ownerPhone})</div>
+            <div class="text-indigo-400 font-mono">${pg.upiId}</div>
+          </td>
+          <td class="py-3 px-2 font-semibold">${rCount} Rooms / ${tCount} Tenants</td>
+          <td class="py-3 px-2"><span class="bg-slate-800 px-2 py-1 rounded text-amber-400">${pg.plan}</span></td>
+          <td class="py-3 px-2">
+            <span class="px-2 py-0.5 rounded-full font-bold ${isActive ? 'bg-emerald-900/60 text-emerald-400' : 'bg-rose-900/60 text-rose-400'}">
+              ${pg.status}
+            </span>
+          </td>
+          <td class="py-3 px-2 text-right space-x-1">
+            <button onclick="showPgQr('${pg.id}', '${pg.name}')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1.5 rounded-lg font-medium">
+              <i class="fa-solid fa-qrcode"></i> QR
+            </button>
+            <button onclick="togglePgStatus('${pg.id}')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1.5 rounded-lg">
+              ${isActive ? 'Pause' : 'Activate'}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Render Payments Ledger
+      const payList = document.getElementById('saPaymentsList');
+      payList.innerHTML = db.saPayments.length === 0
+        ? '<p class="text-slate-500">Abhi tak koi manual payment record nahi hai.</p>'
+        : db.saPayments.map(p => `
+            <div class="flex justify-between items-center bg-slate-800/60 px-3 py-2 rounded-xl">
+              <div>
+                <span class="font-bold text-white">${p.pgName}</span>
+                <span class="text-slate-400 ml-2">(${p.type} • ${p.note})</span>
+              </div>
+              <div class="text-right">
+                <span class="font-bold text-emerald-400">+₹${p.amount}</span>
+                <span class="text-slate-500 ml-2">${p.mode} • ${p.date}</span>
+              </div>
+            </div>
+          `).join('');
+    }
+
+    renderSuperAdmin();
+  </script>
+</body>
+</html>
