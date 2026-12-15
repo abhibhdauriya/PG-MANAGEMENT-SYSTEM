@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PG Digital Check-In | Tenant Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-800 font-sans">
+
+  <!-- Header -->
+  <header class="bg-indigo-700 text-white py-5 px-4 shadow-md">
+    <div class="max-w-xl mx-auto flex items-center justify-between">
+      <div>
+        <span class="text-xs uppercase tracking-wider bg-indigo-900 px-2 py-1 rounded">Digital Guest Check-In</span>
+        <h1 id="pgTitle" class="text-xl font-bold mt-1">Chaudhary Charan PG</h1>
+        <p id="pgSub" class="text-xs text-indigo-200">Verified Safe Stay • Instant Digital KYC</p>
+      </div>
+      <div class="bg-white/10 p-3 rounded-xl text-center">
+        <i class="fa-solid fa-qrcode text-2xl"></i>
+        <p class="text-[10px] mt-1">QR Verified</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Form Container -->
+  <main class="max-w-xl mx-auto p-4 pb-16">
+    <div id="formCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 md:p-6">
+      <div class="border-b border-slate-100 pb-4 mb-5">
+        <h2 class="text-lg font-bold text-slate-800">Apni Details Bharein (Room Registration)</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Kripya sahi jankari aur clear photo/Aadhaar upload karein.</p>
+      </div>
+
+      <form id="checkinForm" class="space-y-4">
+        <!-- Select PG -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Select PG / Hostel *</label>
+          <select id="pgSelect" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-600 bg-slate-50">
+          </select>
+        </div>
+
+        <!-- Select Room -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Room Number *</label>
+            <select id="roomSelect" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-600">
+              <option value="">-- Room Chunein --</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Joining Date *</label>
+            <input type="date" id="joiningDate" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-600" />
+          </div>
+        </div>
+
+        <!-- Personal Details -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name (Aadhaar ke anusaar) *</label>
+          <input type="text" id="fullName" placeholder="e.g. Rahul Sharma" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-600" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Mobile No. *</label>
+            <input type="tel" id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Father / Emergency Mobile *</label>
+            <input type="tel" id="emergencyPhone" placeholder="Parent's mobile number" pattern="[0-9]{10}" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Father's Name *</label>
+            <input type="text" id="fatherName" placeholder="Shri..." required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Company / College Name</label>
+            <input type="text" id="workplace" placeholder="e.g. RIICO / College" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-600" />
+          </div>
+        </div>
+
+        <!-- Aadhaar Number -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Aadhaar Card Number (12 Digits) *</label>
+          <input type="text" id="aadhaarNo" maxlength="12" pattern="[0-9]{12}" placeholder="XXXX XXXX XXXX" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm tracking-widest focus:outline-none focus:border-indigo-600" />
+        </div>
+
+        <!-- Photo & Aadhaar Uploads -->
+        <div class="bg-slate-50 p-4 rounded-xl border border-dashed border-slate-300 space-y-3">
+          <p class="text-xs font-bold text-slate-700"><i class="fa-solid fa-camera text-indigo-600 mr-1"></i> KYC Documents Upload (Camera / Gallery)</p>
+          
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">1. Apni Live Photo / Selfie *</label>
+            <input type="file" id="selfieInput" accept="image/*" capture="user" required class="text-xs w-full file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-600 file:text-white hover:file:bg-indigo-700" />
+            <img id="selfiePreview" class="hidden mt-2 h-20 w-20 object-cover rounded-lg border" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">2. Aadhaar Card (Front) *</label>
+              <input type="file" id="aadhaarFrontInput" accept="image/*" required class="text-xs w-full file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-slate-700 file:text-white" />
+              <img id="frontPreview" class="hidden mt-2 h-16 w-28 object-cover rounded border" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">3. Aadhaar Card (Back) *</label>
+              <input type="file" id="aadhaarBackInput" accept="image/*" required class="text-xs w-full file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:bg-slate-700 file:text-white" />
+              <img id="backPreview" class="hidden mt-2 h-16 w-28 object-cover rounded border" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Rules Agreement -->
+        <div class="flex items-start gap-2 pt-1">
+          <input type="checkbox" id="agreeRules" required class="mt-1 rounded text-indigo-600" />
+          <label for="agreeRules" class="text-xs text-slate-600">
+            Main PG ke sabhi niyamon (Gate timing, har mahine ki 5 tarikh tak rent payment, aur 15 din pehle notice) se sahmat hoon. Meri di gayi jankari sahi hai.
+          </label>
+        </div>
+
+        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-check-circle"></i> Complete Check-In & Submit
+        </button>
+      </form>
+    </div>
+
+    <!-- Success Digital Pass (Hidden Initially) -->
+    <div id="successCard" class="hidden bg-white rounded-2xl shadow-md border border-emerald-200 p-6 text-center">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl mb-3">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2 class="text-xl font-bold text-slate-800">Check-In Successful!</h2>
+      <p class="text-xs text-slate-500 mt-1">Aapka data PG Owner ke dashboard mein save ho gaya hai.</p>
+
+      <div class="bg-slate-50 rounded-xl p-4 my-5 text-left border border-slate-200 space-y-2 text-sm">
+        <div class="flex justify-between"><span class="text-slate-500">PG Name:</span> <strong id="passPg"></strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Tenant Name:</span> <strong id="passName"></strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Room No:</span> <strong id="passRoom" class="text-indigo-600"></strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Monthly Rent:</span> <strong id="passRent"></strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">Joining Date:</span> <strong id="passDate"></strong></div>
+      </div>
+
+      <a id="whatsappNotifyBtn" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl shadow flex items-center justify-center gap-2 mb-3">
+        <i class="fa-brands fa-whatsapp text-lg"></i> Send Confirmation to Owner on WhatsApp
+      </a>
+      <button onclick="location.reload()" class="text-xs text-slate-500 underline">New Registration</button>
+    </div>
+  </main>
+
+  <script>
+    // Initialize default demo data if empty
+    function initDefaultData() {
+      if (!localStorage.getItem('pg_saas_data')) {
+        const initialData = {
+          pgs: [
+            {
+              id: 'pg-1',
+              name: 'Chaudhary Charan PG',
+              ownerName: 'Chaudhary Uncle',
+              ownerPhone: '9876543210',
+              upiId: 'chaudharypg@upi',
+              city: 'Bhiwadi, Rajasthan',
+              status: 'Active',
+              plan: 'Pro'
+            }
+          ],
+          rooms: [
+            { id: 'r-101', pgId: 'pg-1', roomNo: '101', floor: 'Ground', totalBeds: 2, rentPerBed: 5000 },
+            { id: 'r-102', pgId: 'pg-1', roomNo: '102', floor: 'Ground', totalBeds: 3, rentPerBed: 4500 },
+            { id: 'r-201', pgId: 'pg-1', roomNo: '201', floor: 'First', totalBeds: 2, rentPerBed: 5500 }
+          ],
+          tenants: [
+            {
+              id: 't-1',
+              pgId: 'pg-1',
+              roomNo: '101',
+              name: 'Aman Verma',
+              phone: '9123456780',
+              emergencyPhone: '9123456781',
+              fatherName: 'Rajesh Verma',
+              workplace: 'Honda Cars RIICO',
+              aadhaarNo: '451289562314',
+              joiningDate: '2026-12-01',
+              rentAmount: 5000,
+              rentStatus: 'Paid',
+              photo: 'https://via.placeholder.com/100?text=Aman',
+              aadhaarFront: 'https://via.placeholder.com/200x120?text=Aadhaar+Front',
+              aadhaarBack: 'https://via.placeholder.com/200x120?text=Aadhaar+Back'
+            }
+          ]
+        };
+        localStorage.setItem('pg_saas_data', JSON.stringify(initialData));
+      }
+    }
+
+    initDefaultData();
+    const db = JSON.parse(localStorage.getItem('pg_saas_data'));
+
+    // Check URL params (?pg=pg-1&room=101)
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramPg = urlParams.get('pg');
+    const paramRoom = urlParams.get('room');
+
+    const pgSelect = document.getElementById('pgSelect');
+    const roomSelect = document.getElementById('roomSelect');
+    document.getElementById('joiningDate').valueAsDate = new Date();
+
+    // Populate PGs
+    db.pgs.filter(p => p.status === 'Active').forEach(pg => {
+      const opt = document.createElement('option');
+      opt.value = pg.id;
+      opt.textContent = `${pg.name} (${pg.city})`;
+      if (paramPg === pg.id) opt.selected = true;
+      pgSelect.appendChild(opt);
+    });
+
+    function loadRoomsForPg(pgId) {
+      const selectedPg = db.pgs.find(p => p.id === pgId);
+      if (selectedPg) {
+        document.getElementById('pgTitle').textContent = selectedPg.name;
+        document.getElementById('pgSub').textContent = `${selectedPg.city} • Instant Digital KYC`;
+      }
+      roomSelect.innerHTML = '<option value="">-- Room Chunein --</option>';
+      const pgRooms = db.rooms.filter(r => r.pgId === pgId);
+      pgRooms.forEach(r => {
+        const occupied = db.tenants.filter(t => t.pgId === pgId && t.roomNo === r.roomNo).length;
+        const vacant = r.totalBeds - occupied;
+        const opt = document.createElement('option');
+        opt.value = r.roomNo;
+        opt.textContent = `Room ${r.roomNo} (₹${r.rentPerBed}/mo - ${vacant > 0 ? vacant + ' Bed Khali' : 'Full'})`;
+        if (paramRoom === r.roomNo) opt.selected = true;
+        roomSelect.appendChild(opt);
+      });
+    }
+
+    if (pgSelect.value) loadRoomsForPg(pgSelect.value);
+    pgSelect.addEventListener('change', (e) => loadRoomsForPg(e.target.value));
+
+    // Image Preview & Base64 Helper (compressed for localStorage demo)
+    let selfieData = '', frontData = '', backData = '';
+    function handleImageUpload(inputId, previewId, callback) {
+      document.getElementById(inputId).addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement('canvas');
+            const scale = 300 / img.width;
+            canvas.width = 300;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const compressed = canvas.toDataURL('image/jpeg', 0.7);
+            const prev = document.getElementById(previewId);
+            prev.src = compressed;
+            prev.classList.remove('hidden');
+            callback(compressed);
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    handleImageUpload('selfieInput', 'selfiePreview', val => selfieData = val);
+    handleImageUpload('aadhaarFrontInput', 'frontPreview', val => frontData = val);
+    handleImageUpload('aadhaarBackInput', 'backPreview', val => backData = val);
+
+    // Handle Form Submit
+    document.getElementById('checkinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const pgId = pgSelect.value;
+      const roomNo = roomSelect.value;
+      const selectedPg = db.pgs.find(p => p.id === pgId);
+      const selectedRoom = db.rooms.find(r => r.pgId === pgId && r.roomNo === roomNo);
+
+      const newTenant = {
+        id: 't-' + Date.now(),
+        pgId: pgId,
+        roomNo: roomNo,
+        name: document.getElementById('fullName').value,
+        phone: document.getElementById('phone').value,
+        emergencyPhone: document.getElementById('emergencyPhone').value,
+        fatherName: document.getElementById('fatherName').value,
+        workplace: document.getElementById('workplace').value || 'N/A',
+        aadhaarNo: document.getElementById('aadhaarNo').value,
+        joiningDate: document.getElementById('joiningDate').value,
+        rentAmount: selectedRoom ? selectedRoom.rentPerBed : 5000,
+        rentStatus: 'Due',
+        photo: selfieData || 'https://via.placeholder.com/100?text=Photo',
+        aadhaarFront: frontData || 'https://via.placeholder.com/200x120?text=Front',
+        aadhaarBack: backData || 'https://via.placeholder.com/200x120?text=Back'
+      };
+
+      db.tenants.push(newTenant);
+      localStorage.setItem('pg_saas_data', JSON.stringify(db));
+
+      // Show Success Card
+      document.getElementById('formCard').classList.add('hidden');
+      document.getElementById('successCard').classList.remove('hidden');
+
+      document.getElementById('passPg').textContent = selectedPg.name;
+      document.getElementById('passName').textContent = newTenant.name;
+      document.getElementById('passRoom').textContent = 'Room ' + newTenant.roomNo;
+      document.getElementById('passRent').textContent = '₹' + newTenant.rentAmount;
+      document.getElementById('passDate').textContent = newTenant.joiningDate;
+
+      const msg = `Namaste ${selectedPg.ownerName}, maine *${selectedPg.name}* mein Digital Check-In form bhar diya hai.%0A*Name:* ${newTenant.name}%0A*Room No:* ${newTenant.roomNo}%0A*Joining Date:* ${newTenant.joiningDate}%0A*Aadhaar:* XXXX-XXXX-${newTenant.aadhaarNo.slice(-4)}`;
+      document.getElementById('whatsappNotifyBtn').href = `https://wa.me/91${selectedPg.ownerPhone}?text=${msg}`;
+    });
+  </script>
+</body>
+</html>
